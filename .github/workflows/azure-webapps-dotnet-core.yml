@@ -97,3 +97,10 @@ jobs:
           app-name: ${{ env.AZURE_WEBAPP_NAME }}
           publish-profile: ${{ secrets.AZUREAPPSERVICE_PUBLISHPROFILE_A85E6176F594484ABC74C1BEE361200D }}
           package: ${{ env.AZURE_WEBAPP_PACKAGE_PATH }}
+
+      - name: Smoke-Test der API
+        uses: jtalk/url-health-check-action@v4
+        with:
+          url: ${{ steps.deploy-to-webapp.outputs.webapp-url }}/WeatherForecast
+          max-attempts: 6
+          retry-delay: 10s
